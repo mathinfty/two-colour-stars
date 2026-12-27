@@ -1,0 +1,1068 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{153B50}
+\definecolor{sea}{HTML}{14675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Fixed-density semi-inducibility of all two-coloured stars},pdfauthor={},pdfsubject={AI-assisted research draft awaiting peer review}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink} Fixed-density semi-inducibility of two-coloured stars}
+\fancyhead[R]{\small\color{ink} Preprint}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tst}{\textstyle}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sg}{\sigma}
+\newcommand{\clq}{\mathsf C}
+\newcommand{\spl}{\mathsf S}
+\newcommand{\reg}{\mathsf R}
+\numberwithin{equation}{section}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{1em}
+\widowpenalty=6000
+\clubpenalty=6000
+
+% The diagrams use only standard LaTeX picture primitives.
+\definecolor{solid}{HTML}{144B59}
+\definecolor{partial}{HTML}{78B9B0}
+\definecolor{border}{HTML}{9AB1B9}
+\newcommand{\region}[4]{\put(#1,#2){\color{solid}\rule{#3pt}{#4pt}}}
+\newcommand{\tick}[3]{%
+  \put(#1,0){\color{ink}\line(0,-1){3}}%
+  \put(#1,-9){\makebox(0,0){\small $#3$}}%
+  \put(105,#2){\color{ink}\line(1,0){3}}%
+  \put(111,#2){\makebox(0,0)[l]{\small $#3$}}}
+\newcommand{\kernelpanel}[2]{%
+  \begingroup\setlength{\unitlength}{1pt}%
+  \begin{picture}(124,137)(0,-30)
+    #2
+    \put(0,0){\color{border}\framebox(105,105){}}%
+    \put(52,-24){\makebox(0,0){\small\bfseries\color{ink}#1}}%
+  \end{picture}\endgroup}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\Large\color{ink}\bfseries Fixed-density semi-inducibility of all two-coloured stars\par}
+  \vspace{0.45em}
+  {\small Anonymous research draft \enspace$\cdot$\enspace AI-assisted
+   \enspace$\cdot$\enspace Awaiting peer review}
+\end{center}
+\vspace{-1em}
+\begin{abstract}
+We determine the maximum limiting density of labelled embeddings of a
+star with $a$ red and $b$ blue edges at fixed red edge density, for all
+positive integers $a,b$. This answers Question~3 of Balogh, Lidick\'y,
+Mubayi, Pfender and Volec. An optimal red graph can be regular, regular
+with isolated vertices, a complete split graph with isolated vertices,
+or the complement of one of these. We reduce the upper profile to one
+variable and prove stability in edit distance. In the sparse regime the
+unique optimal proper split gives way to a clique at a single transition.
+At the transition both are optimal and the profile has a corner.
+We give a uniform asymptotic expansion of the transition as $a$ grows.
+The proof combines local edge transfers on graphons with variations of
+a decreasing boundary. A curvature estimate for $f''(x)=(p-x)g(x)$
+with log-concave $g$ excludes the last unwanted step of that boundary.
+\end{abstract}
+
+\section{Result}
+Write $S_{a,b}$ for a labelled star with $a$ red edges and $b$ blue edges.
+An embedding in a red-blue complete graph is an injective map preserving
+these colours. Pairs of leaves are unrestricted. The red graph consists
+of the red edges. We use the normalisation of \cite[Definition~2]{BLMPV}.
+For a sequence $(G_n)$ with $n$ vertices in $G_n$ and red edge density
+tending to $\beta$, take the limit of the embedding count divided by
+$n^{1+a+b}$ whenever it exists. We write $I_{a,b}(\beta)$ for the
+supremum of these limits.
+
+Basit, Granet, Horsley, K\"undgen and Staden \cite{BGHKS} introduced
+semi-inducibility. Balogh, Lidick\'y, Mubayi, Pfender and Volec
+\cite[Question~3, p.~6]{BLMPV} ask whether an optimal sequence for
+$S_{a,b}$ always arises from a regular graph by adding universal vertices
+and isolated vertices in either order. They describe the candidate
+families and their optimisations in \cite[Section~7]{BLMPV}, and settle
+$(a,b)=(2,1)$ for $\beta\ge1/4$. Deng and Hou
+\cite[Proposition~1.2 and Theorem~1.4]{DH} establish the transition and
+the remaining upper profile for $(2,1)$. They also determine its lower
+profile. Our question concerns the upper profile for general $a,b$.
+We draw on the degree transfers of \cite{DH} and the graphon approach
+to monochromatic stars of Reiher and Wagner \cite{RW}.
+
+Put
+\[
+ f(x)=x^a(1-x)^b,\qquad
+ c=\frac{a-1}{a+b-1},\qquad e=\frac{a}{a+b-1}.
+\]
+A complete split graph joins a clique to an independent set. Empty parts are allowed.
+
+\begin{thm}\label{thm:main}
+For positive integers $a,b$ and $\beta\in[0,1]$ the following formulas hold.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item If $c\le\beta\le e$, then $I_{a,b}(\beta)=f(\beta)$.
+\item If $c>0$ and $c^2\le\beta\le c$, then
+$I_{a,b}(\beta)=\beta f(c)/c$.
+\item If $0<\beta<c^2$, then
+\begin{equation}\label{eq:profile}
+ I_{a,b}(\beta)=
+ \max_{\sqrt{\beta}\le D\le c}
+ \big\{s f(D)+(D-s) f(s)\big\},
+ \qquad s=D-\sqrt{D^2-\beta}.
+\end{equation}
+\item For $\beta>e$ use
+$I_{a,b}(\beta)=I_{b,a}(1-\beta)$.
+At $\beta=0,1$ the value is zero.
+\end{itemize}
+The first two ranges are attained by a regular graph and by a regular
+graph with isolated vertices, respectively. In \eqref{eq:profile} take
+a clique of proportion $s$ joined to an independent set of proportion
+$D-s$, with the other vertices isolated. The case $s=D$ gives a clique
+with isolated vertices.
+\end{thm}
+
+\noindent
+For $a\ge2$ there is a unique $\tau\in(0,c)$ such that the optimum in
+\eqref{eq:profile} is a unique proper split for $0<\sqrt\beta<\tau$, a
+clique for $\tau<\sqrt\beta<c$, and exactly these two alternatives at
+$\sqrt\beta=\tau$. The optimal parameters move analytically on the proper
+split branch. The transition is proved in Corollary~\ref{cor:phase} and
+uniqueness in Theorem~\ref{thm:unique}. Corollary~\ref{cor:stable} gives
+edit-distance stability in every range. Corollary~\ref{cor:scale} gives the
+large-star scaling law for the transition.
+
+All sizes and degrees in these constructions are asymptotic proportions of $n$. In particular,
+no integrality or parity condition is required. For a block of proportion
+$\alpha$ on which every vertex should have normalised degree $d\le\alpha$,
+take a circulant graph on $\alpha n+O(1)$ vertices with even degree $dn+O(1)$
+strictly less than the block size. A split graph is obtained by starting
+with an independent set, adding universal vertices, and then adding isolated
+vertices. Taking complements reverses the types of additions and preserves
+regularity of the initial graph. Thus the theorem answers the question in
+the precise sequence formulation of \cite{BLMPV}.
+
+\begin{figure}[htbp]
+\centering
+\kernelpanel{Regular}{\put(0,0){\color{partial}\rule{105pt}{105pt}}}\hfil
+\kernelpanel{Regular and isolates}{%
+  \put(0,25){\color{partial}\rule{80pt}{80pt}}\tick{80}{25}{L}}\hfil
+\kernelpanel{Split and isolates}{%
+  \region{0}{19}{31}{86}\region{31}{74}{55}{31}
+  \tick{31}{74}{s}\tick{86}{19}{D}}
+\caption{Examples of the three types before exchanging colours.
+Dark regions have edge density one, pale regions constant density
+strictly between zero and one, and white regions density zero.
+The middle block has side $L=\beta/c$. A regular block need not have
+constant edge density on its subblocks.}
+\label{fig:shapes}
+\end{figure}
+
+\section{Graphons and the concave majorant}
+A graphon $W$ is a symmetric measurable function $[0,1]^2\to[0,1]$.
+All integrals use Lebesgue measure. Define
+\[
+ d(x)=\int_0^1 W(x,z)\dd z,\qquad
+ \B(W)=\int_0^1d(x)\dd x,\qquad
+ \F(W)=\int_0^1 f(d(x))\dd x .
+\]
+
+\begin{lem}\label{lem:attain}
+The value $I_{a,b}(\beta)$ equals $\max_{\B(W)=\beta}\F(W)$.
+One maximiser has nonincreasing degree function.
+\end{lem}
+\begin{proof}
+For a finite red graph $G$, its number of embeddings is
+$\sum_v (d_G(v))_a(n-1-d_G(v))_b$, where $(u)_j$ is a falling factorial.
+After normalisation this is $\F(W_G)+O_{a,b}(1/n)$ for the adjacency
+step function $W_G$. Its red density differs from $\B(W_G)$ by $O(1/n)$.
+Conversely, sample independent uniform points $X_1,\ldots,X_n$ and,
+conditionally on them, colour each pair $ij$ red independently with
+probability $W(X_i,X_j)$. The expected normalised count tends to $\F(W)$
+by conditioning on the centre. The variance is $O_{a,b}(1/n)$, since
+embeddings on disjoint vertex sets are independent. The same argument
+applies to edge density. Hence deterministic graphs approaching both
+values exist for all sufficiently large $n$.
+
+Take finite graphs with orders increasing to infinity whose densities
+tend to $\beta$ and whose normalised counts approach the supremum.
+Such a sequence follows by a diagonal choice. Order their vertices by
+nonincreasing degree. A subsequence of the degree functions converges
+almost everywhere by Helly selection, and a further subsequence of the
+adjacency functions converges weakly in $L^2([0,1]^2)$. Its limit $W$
+is symmetric with values in $[0,1]$ almost everywhere, by weak closedness
+of this convex constraint. Testing against functions of the first variable
+identifies its degree function with the almost-everywhere limit. Dominated
+convergence gives the desired values of $\B$ and $\F$. The sampling
+argument permits comparison with every graphon, without any ordering
+restriction on competitors.
+\end{proof}
+
+The function $f(x)/x$ increases up to $c$ and decreases afterwards, and
+$f(x)/(1-x)$ increases up to $e$ and decreases afterwards, with the
+natural one-sided interpretations. The function $f$ is concave on
+$[c,e]$. Indeed, for $0<x<1$,
+\begin{equation}\label{eq:curvature}
+ f''(x)=x^{a-2}(1-x)^{b-2}
+ \big((a+b)(a+b-1)x^2-2a(a+b-1)x+a(a-1)\big).
+\end{equation}
+The two roots of the quadratic are
+\[
+ p=\frac{a-\sqrt{ab/(a+b-1)}}{a+b},
+ \qquad q=\frac{a+\sqrt{ab/(a+b-1)}}{a+b}.
+\]
+They satisfy $p\le c\le e\le q$, also clear from the two tangent
+conditions. Joining $(0,0)$ to $(c,f(c))$ and $(e,f(e))$ to $(1,0)$
+by chords and retaining $f$ between $c,e$ gives a concave majorant.
+A zero-length chord is omitted. More explicitly, $xf'(x)-f(x)$ has
+the sign of $c-x$ on $(0,1)$, and $(1-x)f'(x)+f(x)$ the sign of $e-x$.
+At an interior contact point the derivative of the corresponding
+expression is negative, so $f''$ there is strictly negative.
+Jensen's inequality proves the first
+two upper bounds. For the second bound the active block has proportion
+$\beta/c$ and normalised degree $c$, feasible exactly when $\beta\ge c^2$.
+The first bound is attained at constant degree. Colour exchange is
+immediate.
+
+From here on suppose $0<\beta<c^2$, so $a\ge2$, and put
+$m=a/(a+b)$. Then $0<p<c<m<1$, $f''>0$ on $(0,p)$ and $f''<0$
+on $(p,m]$. Fix a maximiser $W$ as in Lemma~\ref{lem:attain}.
+All identities involving its rows and degrees hold up to null sets.
+
+\section{A transfer forcing a decreasing adjacency region}
+For disjoint measurable sets $X,Y\subset[0,1]$, define
+\[
+ U(z)=\int_X(1-W(x,z))\dd x,\qquad
+ V(z)=\int_Y W(y,z)\dd y
+\]
+and set
+\[
+ T(u,z)=\ind_X(u)(1-W(u,z))V(z)-\ind_Y(u)W(u,z)U(z).
+\]
+For $0\le\epsilon\le 1/2$,
+$W_\epsilon=W+\epsilon(T+T^{\mathsf T})$ is a graphon. Indeed,
+$-W\le T\le1-W$ pointwise and the same is true of its transpose.
+Each column of $T$ integrates to zero. Thus the change of degree is
+$\epsilon h(u)$, where
+\[
+ h(u)=\int_0^1 T(u,z)\dd z,\qquad
+ \int_X h=-\int_Y h=\int_0^1 UV .
+\]
+In particular the total density is unchanged, $0\le h\le |Y|$ on $X$,
+$-1\le h\le0$ on $Y$, and $h=0$ elsewhere. Here $|Y|$ denotes measure.
+
+\begin{lem}\label{lem:mon}
+If $u<v$ lie in the support of the degree distribution, then
+$f'(u)\le f'(v)$. Almost all degrees are at most $m$ and at most
+one value in $[p,m]$ occurs with positive measure. If the set of
+degrees in this interval has positive measure, its degree is constant
+almost everywhere.
+\end{lem}
+\begin{proof}
+Suppose $f'(u)>f'(v)$ and choose $X,Y$ to consist of points of
+degrees near $u,v$, respectively, in disjoint small neighbourhoods.
+Both sets have positive measure. For $x\in X,y\in Y$,
+\[
+ \int_0^1(1-W(x,z))W(y,z)\dd z\ge d(y)-d(x)>0 .
+\]
+Thus the transfer has positive mass and its first variation
+$\int f'(d)h$ is strictly positive, a contradiction.
+
+Since $\beta<c^2<m$, some degree in the support lies below $m$,
+where $f'$ is nonnegative. Consequently no degree in $(m,1)$ is in
+the support. If degree $1$ has positive mass, its vertices are adjacent
+to almost every point, so almost all degrees are bounded away from
+zero. Some support degree then lies in $(0,m)$ where $f'>0$, which
+contradicts $f'(1)\le0$. Finally $f'$ is strictly decreasing on $[p,m]$,
+so the support meets it at most once.
+\end{proof}
+
+\begin{lem}\label{lem:nested}
+For almost all triples $(x,y,z)$ with $x<y$ and $d(y)<p$,
+\begin{equation}\label{eq:nested}
+ (1-W(x,z))W(y,z)=0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+If this fails on a set of positive measure, a rational cut between $x$
+and $y$ gives an initial interval $X=[0,\xi)$ such that, on a set of
+positive measure of $y>\xi$ with $d(y)<p$,
+\[
+ R(y)=\int_0^1 W(y,z)U(z)\dd z>0 .
+\]
+Here $U$ is determined by $X$ alone. These $y$ have $0<d(y)<p$.
+After restricting to a positive-measure subset we have $R(y)\ge\eta$
+and $f''(d(y))\ge\eta$ for some $\eta>0$. Take a subset $Y$ of
+arbitrarily small positive measure in that set. In the above transfer
+$h(y)=-R(y)$ on $Y$. The first variation is nonnegative by
+Lemma~\ref{lem:mon} and degree ordering. Indeed $d(x)\ge d(y)$ for
+almost every $(x,y)\in X\times Y$, the derivatives are ordered in
+the same direction, and the positive and negative masses of $h$ agree.
+The second derivative at zero is
+\[
+ \int_0^1 f''(d(u)) h(u)^2\dd u
+ \ \ge\ \eta^3 |Y|-\|f''\|_\infty |Y|^2>0
+\]
+for small enough $|Y|$. This contradicts maximality even if the first
+variation vanishes.
+\end{proof}
+
+\begin{lem}\label{lem:threshold}
+In the low-density range, the ordered maximiser is the indicator of a
+symmetric decreasing region. If $A=\{d\ge p\}$ has positive measure $s$
+and common degree $D$, then either the region is a square or $D>s$,
+the active interval is $[0,D]$, and all pairs between $A=[0,s]$
+and $[0,D]$ are present.
+\end{lem}
+\begin{proof}
+Write $B=[0,1]\setminus A$. By Lemma~\ref{lem:nested}, for almost every
+$z$, the column on $B$ consists of ones followed by zeros. To see this,
+take rational cuts in $B$ before the essential supremum of the positive
+set in $B$. For each such cut a positive-measure set of positive
+entries to its right forces almost every entry to its left to equal one.
+There are only countably many cuts, so the conclusion holds
+simultaneously up to one null set. Moreover any column with positive
+integral on $B$ is identically one on $A$. These observations already
+settle the case $|A|=0$ by symmetry.
+
+Suppose $s=|A|>0$. If $D\le s$, columns indexed by $A$ cannot have
+positive integral on $B$. Otherwise such columns have degree greater than
+$s$. Symmetry now precludes positive entries on $B\times B$ as well,
+since a column with positive integral on $B$ must be full on $A$.
+Thus $\beta=sD$, $\F(W)=\beta f(D)/D$ and $D\le\sqrt{\beta}<c$.
+A square of side $\sqrt{\beta}$ is strictly better unless $D=s$,
+by strict increase of $f(x)/x$ on $(0,c)$. For $D=s$ the region
+is already that square.
+
+Suppose $D>s$. Every column indexed by $A$ has positive integral on
+$B$, so it is full on $A$ and consists of ones on an initial segment
+of $B$ of length exactly $D-s$, followed by zeros. Thus
+$A\times[0,D]$ is full. By symmetry all columns indexed beyond $D$
+vanish on $A$ and hence also on $B$. The initial-interval property
+on $B$ proves the asserted shape.
+\end{proof}
+
+\section{The possible steps of the boundary}
+Let $t$ be the crossing of the decreasing degree function with the
+diagonal, for instance $t=\sup\{x:d(x)\ge x\}$ after choosing a
+nonincreasing representative. The threshold region contains $[0,t]^2$
+and misses $(t,1]^2$, up to null sets. In particular $t>0$. Write
+$h(x)=d(x)$ on $[0,t]$. This function is nonincreasing with $h\ge t$,
+and the region is specified by these rows and their transposes.
+Conversely every such $h$ with values in $[t,1]$ defines a competitor.
+Its two integrals are
+\begin{align}
+ \B &=t^2+2\int_0^t(h(x)-t)\dd x,\label{eq:area}\\
+ \F &=\int_0^t \left[f(h(x))+(h(x)-t)f'(x)\right]\dd x.
+ \label{eq:boundary}
+\end{align}
+Indeed, for $y>t$ the neighbours of $y$ form the initial interval
+$\{x\le t:h(x)>y\}$ up to endpoints. Integrating
+$f(d(y))=\int_0^{d(y)} f'(x)\dd x$ gives the second summand.
+
+A square is already covered by \eqref{eq:profile}. If the high-degree
+interval has length $s>0$ and $D>s$, Lemma~\ref{lem:threshold} implies
+$s\le t$ and $s<p$, since vertices following it have degree at least $s$
+and less than $p$ on a set of positive measure. If $s=t$, the region
+already gives a complete split graph with isolated vertices. Otherwise $t<p$, as rows between
+$s$ and $t$ have degree at least $t$ and less than $p$.
+When there is no high-degree interval write $s=0$, take $D=1$ as an
+unused parameter, and again $t<p$.
+
+On $(s,t)$ the values of $h$ belong to $[t,p)$ almost everywhere. At
+most one value in $(t,p)$ can occur in the support of their distribution.
+Indeed, if two distinct interior values occur, choose disjoint small
+neighbourhoods in $(t,p)$ and Lipschitz bumps on them, positive at the
+respective support points. A nonzero linear combination $\phi$ with
+opposite signs has $\int_0^t\phi(h(x))\dd x=0$ and $\phi(h)$ is nonzero
+on a set of positive measure. For small enough $\epsilon$ both maps
+$u\mapsto u\pm\epsilon\phi(u)$ are increasing and preserve the interval.
+Composing $h$ with these maps gives admissible boundaries of the same
+area. The sum of the two values in \eqref{eq:boundary} strictly exceeds
+twice the original value by strict convexity.
+
+Consequently $h$ takes the successive values $D,v,t$ on intervals of
+lengths $s,r-s,t-r$, respectively, where $s\le r\le t\le v\le D$.
+When the middle interval is present we have $t<v<p$.
+Otherwise set $r=s$ and $v=t$. In the case $s=0$ this last choice
+gives a square. The formulas become
+\begin{align}
+ \beta &= t^2+2s(D-t)+2(r-s)(v-t),\label{eq:stepsarea}\\
+ \F &=s f(D)+(r-s)f(v)+(t-r)f(t)+(v-t)f(r)+(D-v)f(s).
+ \label{eq:steps}
+\end{align}
+For $x<y$ put $\sg(x,y)=(f(y)-f(x))/(y-x)$.
+
+\begin{figure}[htbp]
+\centering
+\kernelpanel{Three heights}{%
+  \region{0}{12}{15}{93}\region{15}{34}{18}{71}
+  \region{33}{56}{16}{49}\region{49}{72}{22}{33}\region{71}{90}{22}{15}
+  \tick{15}{90}{s}\tick{33}{72}{r}\tick{49}{56}{t}
+  \tick{71}{34}{v}\tick{93}{12}{D}}\hfil
+\kernelpanel{Nested splits}{%
+  \region{0}{13}{19}{92}\region{19}{40}{21}{65}
+  \region{40}{65}{25}{40}\region{65}{86}{27}{19}
+  \tick{19}{86}{s}\tick{40}{65}{r}\tick{65}{40}{v}\tick{92}{13}{D}}\hfil
+\kernelpanel{Partially joined clique}{%
+  \region{0}{16}{24}{89}\region{24}{48}{33}{57}\region{57}{81}{32}{24}
+  \tick{24}{81}{s}\tick{57}{48}{t}\tick{89}{16}{D}}
+\caption{Three boundaries to exclude. Each label marks the end of
+a block on both axes. The middle panel has $r=t$.}
+\label{fig:steps}
+\end{figure}
+
+\paragraph{Eliminating three distinct heights.}
+Suppose $s<r<t<v<p$. Fix $D,s,r$ and vary $t$, adjusting $v$ to keep
+\eqref{eq:stepsarea} fixed. Then $v'=-(t-r)/(r-s)$ and
+\[
+ \frac{\dd\F}{\dd t}
+ =(t-r)\big[f'(t)+\sg(r,t)-f'(v)-\sg(s,r)\big].
+\]
+The bracket increases strictly with $t$ by strict convexity on $(0,p)$.
+It cannot vanish at a local maximum. Both signs of the perturbation are
+allowed, so this case is excluded.
+
+\paragraph{Eliminating two nested split regions.}
+If $r=t<v$ and $s=0$, the graph is a single split region with isolated
+vertices. Otherwise suppose $0<s<r=t<v<p\le D$.
+Fix $D,v$ and vary $r=t$, with $s'=-(v-r)/(D-v)$ to keep the area fixed.
+Then
+\[
+ \frac{\dd\F}{\dd r}
+ =(v-r)\big[f'(r)+\sg(r,v)-f'(s)-\sg(v,D)\big].
+\]
+Again the bracket is strictly increasing, so a local maximum is impossible.
+The only remaining case beyond the desired family is a clique of size
+$t$ with a proper subset of size $s$ joined to the remaining active
+vertices, where $0<s<t<p\le D$.
+
+\section{Curvature and the last step}
+The following estimate uses the log-concavity of a factor of $f''$.
+We state it separately to identify where the form of $f$ matters.
+
+\begin{lem}\label{lem:curv}
+Let $0<s<t<p\le D$. Suppose $f$ is twice continuously differentiable
+on $[s,D]$, with $f''(u)=(p-u)g(u)$ on $[s,p)$, where $g$ is positive,
+differentiable and log-concave there. Suppose also $f''\le0$ on $[p,D]$.
+If
+\[
+ B=\sg(s,t)-f'(s)=\sg(t,D)-f'(t),
+\]
+then $2B<(D-t) f''(t)$.
+\end{lem}
+\begin{proof}
+Set $L=p-t$, $K=L(\log g)'(t)$ and $k=7/5$.
+The two representations of $B$ give
+\begin{equation}\label{eq:two}
+ B=\frac1{t-s}\int_s^t(t-u)f''(u)\dd u
+  =\frac1{D-t}\int_t^D(D-u)f''(u)\dd u .
+\end{equation}
+
+If $K\ge k$, the tangent bound on $\log g$ gives
+\[
+ f''(t-zL)\le f''(t)(1+z)e^{-kz}\qquad(0\le z\le(t-s)/L).
+\]
+We have $2z(1+z)e^{-kz}<1$ for all $z\ge0$. Indeed, its maximum
+occurs at $z_0=(3+\sqrt{149})/14$ with
+$1.086<z_0<1.087$. Thus $2z_0(1+z_0)<4.54$ whereas
+$e^{kz_0}>e^{1.52}>\sum_{j=0}^{5}1.52^j/j!>4.55$.
+The first average in \eqref{eq:two} yields
+$2B<Lf''(t)\le(D-t)f''(t)$.
+
+If $K\le k$, the same tangent bound to the right gives
+\[
+ f''(t+zL)\le f''(t)(1-z)e^{kz}\qquad(0\le z<1).
+\]
+Put $H=(D-t)/L\ge1$. Dropping the nonpositive part of the second
+integral in \eqref{eq:two} gives
+\[
+ \frac{B}{(D-t)f''(t)}\le\frac{A}{H}-\frac{C}{H^2},
+ \qquad
+ A=\int_0^1(1-z)e^{kz}\dd z,\quad
+ C=\int_0^1 z(1-z)e^{kz}\dd z .
+\]
+Explicitly $A=(e^k-1-k)/k^2$ and
+$C=((k-2)e^k+k+2)/k^3$. These constants satisfy
+$A>2C$ and $A-C<1/2$, as follows by substituting the rational bounds
+\[
+ 4.05<\sum_{j=0}^{6}\frac{k^j}{j!}<e^k<
+ \sum_{j=0}^{6}\frac{k^j}{j!}+\frac{k^7}{7!}\frac{1}{1-k/8}<4.06.
+\]
+The function $A/H-C/H^2$ is decreasing for $H\ge1$, proving the claim.
+\end{proof}
+
+For the present $f$ the required factor is
+\[
+ g(u)=(a+b)(a+b-1)u^{a-2}(1-u)^{b-2}(q-u).
+\]
+When $b=1$, $q=1$ and the last two factors cancel. When $b\ge2$
+each factor is log-concave on $(0,p)$. Also $D\le m$ by
+Lemma~\ref{lem:mon}, so $f''\le0$ on $[p,D]$.
+
+In the remaining case $0<s<t<p\le D$, the area and objective are
+\[
+ \beta=t^2+2s(D-t),\qquad
+ \F=s f(D)+(t-s)f(t)+(D-t)f(s).
+\]
+Fix $D$ and vary $t$, adjusting $s$ by $s'=-(t-s)/(D-t)$. We obtain
+\[
+ \frac{\dd\F}{\dd t}=(t-s)J,\qquad
+ J=f'(t)+\sg(s,t)-f'(s)-\sg(t,D).
+\]
+At a local maximum $J=0$, so the two expressions for $B$ in
+Lemma~\ref{lem:curv} agree. At this point
+\[
+ \frac{\dd J}{\dd t}
+ =f''(t)+\frac{f'(t)-\sg(s,t)}{t-s}
+   +\frac{(t-s)f''(s)-2B}{D-t}.
+\]
+This is positive by the lemma and strict convexity on $(0,p)$.
+It follows that the purported maximum is a strict local minimum,
+a contradiction.
+
+\paragraph{Finishing the profile formula.}
+We have proved that every ordered maximiser in the low-density range
+has a single split region, including the square as a special case.
+For such a graphon,
+$\beta=2sD-s^2$, giving $s=D-\sqrt{D^2-\beta}$ and
+$\F=s f(D)+(D-s)f(s)$.
+It remains to justify the upper endpoint $D=c$ in \eqref{eq:profile}.
+Write $\rho(u)=f(u)/u$ for $u>0$.
+If a nonsquare maximiser had $D\ge c$, then
+$0<s<\sqrt\beta<c\le D$ and
+\[
+ \rho(s)< f'(s)\le f'(D)\le \rho(D).
+\]
+Here the middle inequality is Lemma~\ref{lem:mon}, and the other two
+follow by differentiating $\rho$. In particular $\sg(s,D)>\rho(D)$.
+Along the split family with fixed area, $\dd s/\dd D=-s/(D-s)$ and
+\[
+ \frac{\dd\F}{\dd D}
+ =s\big[f'(D)+\rho(s)-f'(s)-\sg(s,D)\big]<0.
+\]
+Decreasing $D$ improves the value. This contradiction proves
+Theorem~\ref{thm:main}.
+
+\section{A single transition between the split graph and the clique}
+The remaining one-variable maximum has a sharp qualitative consequence.
+A \emph{proper split graph} here has $0<s<D$.
+Uniqueness of such a split always means uniqueness of its pair of
+limiting proportions.
+
+\begin{cor}\label{cor:phase}
+For every $a\ge2$, $b\ge1$ there is a unique $\tau\in(0,c)$ with
+the following properties in the low-density range $0<\beta<c^2$.
+For $\sqrt\beta<\tau$, the best proper split graph with isolated vertices
+strictly beats the clique with isolated vertices. For $\sqrt\beta>\tau$,
+every proper split graph is strictly worse than the clique. At
+$\sqrt\beta=\tau$, a proper split graph and the clique both attain the
+maximum.
+\end{cor}
+
+\begin{proof}
+Put $u=\sqrt\beta$. For this comparison allow all split graphs with
+$D\le1$. Write $z=u/s\ge1$, $h=(z+z^{-1})/2$ and $w=h/z$.
+Then $D=uh$, $s=u/z$, and $w=sD/\beta$. The ratio of the split value
+to the clique value is
+\begin{align*}
+ R(u,z)&=\frac{w\rho(uh)+(1-w)\rho(u/z)}{\rho(u)}\\
+ &=w h^{a-1}\big(1-(h-1)y\big)^b
+ +(1-w)z^{1-a}\big(1+(1-1/z)y\big)^b,
+ \qquad y=\frac{u}{1-u}.
+\end{align*}
+For fixed $z>1$ this is convex in $y$ on
+$0<u\le u_z=\min(c,1/h)$, since both affine bases are nonnegative.
+At $u_z=c$ both evaluation points of $\rho$ differ from its unique
+maximum point $c$. If $u_z=1/h\le c$, then $\rho(uh)=\rho(1)=0$
+and $\rho(u/z)<\rho(u)$. Thus $R(u_z,z)<1$ in either case.
+By convexity, $R(u,z)\ge1$ at any admissible $u$ implies
+$R(u',z)>1$ at every $0<u'<u$.
+
+For small $u$, a fixed sufficiently large $z$ wins because
+$\lim_{u\downarrow0}R(u,z)\ge w h^{a-1}$, unbounded as $z\to\infty$.
+For $u$ near $c$ no proper split graph wins or ties. To see this,
+$\rho$ is strictly concave in a neighbourhood of $c$ since
+$\rho''(c)<0$. For $u\le c$ sufficiently close to $c$ and $z>1$
+sufficiently close to one we have
+\[
+ wh+(1-w)/z-1
+ =\frac{(z-1)^2(z^2-2z-1)}{4z^3}<0.
+\]
+Concavity and the strict increase of $\rho$ up to $c$ give
+$w\rho(uh)+(1-w)\rho(u/z)<\rho(u)$.
+For the other $z$, compactness and $R(c,z)<1$ suffice, since
+$uh\le1$ bounds $z$ uniformly when $u\ge c/2$.
+
+Let $\tau$ be the supremum of the $u$ admitting a strict win.
+We have $0<\tau<c$, and the downward implication just proved gives
+strict wins throughout $(0,\tau)$ and excludes ties above $\tau$.
+There is no strict win at $\tau$ by continuity, since a strict win
+cannot have $uh=1$. To show coexistence, take strict wins
+$(u_j,z_j)$ with $u_j\uparrow\tau$. The $z_j$ are bounded for large
+$j$. They also stay away from one. Indeed Taylor expansion gives
+\[
+ R(u,z)=1-\frac{u\rho'(u)}{2\rho(u)}(z-1)^2
+             +O((z-1)^3)
+\]
+uniformly near $u=\tau$, and $\rho'(\tau)>0$. For the expansion,
+$h-1=O((z-1)^2)$ and $1-w=O(z-1)$, so the weighted quadratic
+remainders for $\rho$ contribute $O((z-1)^3)$. Some subsequence
+therefore tends to $(\tau,z_*)$ with $z_*>1$. Continuity gives
+$R(\tau,z_*)=1$.
+\end{proof}
+
+\section{Stability in edit distance}
+The proof also determines the form of all asymptotically optimal
+sequences up to a vanishing proportion of edge changes.
+
+\begin{cor}\label{cor:stable}
+Fix $a,b$ and $\beta$. Suppose a sequence has limiting red density $\beta$
+and limiting normalised star count $I_{a,b}(\beta)$. After relabelling
+and changing $o(n^2)$ edges, it has the following form.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+ \item For $c\le\beta\le e$ it is regular with degree $\beta n+O(1)$.
+ \item For $c>0$ and $c^2\le\beta<c$ it is regular with degree $cn+O(1)$
+ on $(\beta/c)n+O(1)$ vertices, with the others isolated.
+ \item For $0<\beta<c^2$ it is a complete split graph with isolated vertices
+ whose sizes agree to within $O(1)$ with those given by a maximising pair
+ $(s,D)$ in \eqref{eq:profile}, scaled by $n$.
+ The pair may depend on $n$.
+\end{itemize}
+Exchange colours for $\beta>e$. At density $0$ or $1$ the corresponding
+monochromatic graph suffices.
+\end{cor}
+\begin{proof}
+Order vertices by degree. Along a further subsequence of any subsequence,
+Lemma~\ref{lem:attain} gives almost-everywhere convergence of degrees and
+weak $L^2$ convergence to an ordered maximiser $W$.
+
+For $0<\beta<c^2$, this $W$ is a split indicator by the proof of
+Theorem~\ref{thm:main}. Since $0\le W_n\le1$,
+\[
+ \|W_n-W\|_1=\int W_n+\int W-2\int W_nW\longrightarrow0 .
+\]
+Rounding the split parts and removing the diagonal cells costs only
+$O(1/n)$ in this norm. Hence the edit distance is $o(n^2)$ along this
+subsequence. This proves the conclusion for the full sequence, since a
+subsequence whose distance from every allowed rounding was bounded below
+by a positive multiple of $n^2$ would yield a contradiction.
+
+In the other two ranges equality in the majorant argument forces
+$d=\beta$ almost everywhere for $c\le\beta\le e$ and
+$d=c\ind_{[0,\beta/c]}$ for $c^2\le\beta<c$. Indeed, in the central
+open interval the supporting line touches the majorant at only one point.
+On the left linear segment the line touches $f$ only at $0,c$,
+with the mean fixing their masses. This also gives the endpoint $c$,
+and the right endpoint follows by symmetry. Thus the ordered degrees
+converge in $L^1$ to the indicated function, by the same subsequence
+argument.
+
+Remove all edges incident to the prescribed isolated vertices, at a
+cost of $o(n^2)$ changes. Within the remaining $N$ vertices choose an
+even integer $k<N$ within $O(1)$ of the prescribed degree. The sum
+of absolute degree errors from $k$ is $o(n^2)$. First add or remove
+$o(n^2)$ arbitrary edges until the edge count is $Nk/2$, keeping the
+sum of errors $o(n^2)$. Whenever degrees differ from $k$, there are
+vertices $x,y$ of degrees above and below $k$, respectively. There is a
+neighbour of $x$ other than $y$ that is not adjacent to $y$. Transferring
+that edge from $x$ to $y$ reduces the sum of absolute errors by two.
+This gives a regular graph after $o(n^2)$ changes.
+\end{proof}
+
+\section{Uniqueness and motion of the optimal split}\label{sec:uniqueness}
+
+An extremal split in the sparse range is determined by two sizes, its
+clique proportion $s$ and its total nonisolated proportion $D$. We now
+show that there is at most one optimal pair with $s<D$. In particular,
+the limiting pair in the split case of Corollary~\ref{cor:stable}
+is unique except at the transition and its colour reverse.
+No uniqueness of a regular graph with the prescribed degree is implied.
+
+\begin{thm}\label{thm:unique}
+Let $a\ge2$, $b\ge1$, $u=\sqrt\beta\in(0,c)$, and let $\tau$ be as in
+Corollary~\ref{cor:phase}. For $0<u\le\tau$ there is exactly one
+optimal proper split. Its parameters $s(u),D(u)$ are real analytic
+on $(0,\tau)$ and extend analytically from the left at $\tau$.
+As $u$ increases, $s(u)$ strictly increases and $D(u)$ strictly
+decreases. At $u=\tau$ there are exactly two optimal pairs, this one
+and the square. The profile $I_{a,b}$ has unequal one-sided derivatives
+at $\beta=\tau^2$.
+\end{thm}
+
+We use fresh local notation in this section. Put $n=a-1$ and
+\[
+ s=u e^{-x},\qquad D=u\cosh x,\qquad w=\tanh x=1-s/D .
+\]
+Thus $2sD-s^2=u^2$. The range of interest is $0<x<\operatorname{arcosh}(c/u)$,
+since a proper maximiser must have $D<c$. With $\rho(t)=t^n(1-t)^b$ put
+\[
+ B=\frac{bD}{1-D},\quad C=\frac{bs}{1-s},\quad
+ R=\frac{\rho(s)}{\rho(D)},\quad U=B-C,\quad
+ M=B+\frac{RU}{1-R},\quad G=n+1-\frac1w-M.
+\]
+Here $0<R<1$ and $0<C<B<n$. Primes below denote $x$-derivatives at
+fixed $u$. Differentiating the objective $P=s f(D)+(D-s)f(s)$ gives
+\begin{equation}\label{eq:spliteq}
+ P'=s(D-s)\rho(D)(1-R)G .
+\end{equation}
+Indeed $s'=-s$, $D'=D-s$ and $f'(D)=(1+n-B)\rho(D)$, with the
+analogous formula at $s$.
+
+\begin{lem}\label{lem:splitconvex}
+Wherever $n-B>(1-w)/w$, one has $G''<0$.
+\end{lem}
+\begin{proof}
+We separate the derivative calculation from the estimates. Write
+\[
+ S=-(\log R)'=n-C+w(n-B),\qquad z=\frac{wB}{b},\quad
+ y=\frac{wC}{b}=\frac{(1-w)z}{1+z}.
+\]
+Set $T=wS/(1-R)$, $h=wU=bz(w+z)/(1+z)$, $d=1-w$ and $\xi=wz$. Define
+\begin{align*}
+ L&=(w+\xi)(1+2\xi),&
+ K&=\frac{d(w+2y)}{1+z},\\
+ A&=2(1+\xi-y)+wd,&
+ E&=\frac{d}{1+z}-w-w\xi .
+\end{align*}
+The required second derivative takes the form
+\begin{equation}\label{eq:splitidentity}
+\begin{aligned}
+ -\frac{(1-R)w^2}{U}G''
+ &=\frac{2(1-w^2)(1-R)}{h}+L-RK\\
+ &\quad +R\left((1+R)T^2-A T-\frac{E h}{1-R}\right).
+\end{aligned}
+\end{equation}
+For clarity, from $B'=wB(1+B/b)$, $C'=-C(1+C/b)$, $w'=1-w^2$
+we obtain
+\[
+ \frac{w^2B''}{U}=L,\quad \frac{w^2 C''}{U}=K,\quad
+ \frac{wU'}{U}=1+\xi-y,\quad w^2 S'=w(1-w)wS+E h .
+\]
+Twice differentiating $M=B+RU/(1-R)$ gives
+\[
+ (1-R)M''= B''-R C''-\frac{R(2U'S+US')}{1-R}
+              +\frac{R(1+R)US^2}{(1-R)^2}.
+\]
+Together with $(1/w)''=2(1-w^2)/w^3$ these identities give
+\eqref{eq:splitidentity}.
+
+We next bound the first and last terms. With $v=B/b$ and the hypothesis
+of the lemma,
+\begin{align*}
+ -\log R
+ &=-(n-B)\log(1-w)
+     +B\int_0^w \frac{t(1+v)}{(1-t)(1+vt)}\dd t\\
+ &\ge d+\frac{Bw^2(1+v)}{2(1+vw)}=d+\frac h2 .
+\end{align*}
+Here $v$ is held fixed in the integral. The first term exceeds
+$d$ since $-\log(1-w)\ge w$ and $w(n-B)>d$. The integrand is at
+least $t(1+v)/(1+vw)$. In particular $R\le1/(1+d)$.
+Since $z/(1+z)^2\le1/4$, we have $K\le dw+d^2/2=(1-w^2)/2$.
+It follows that
+\begin{equation}\label{eq:reserve}
+ \frac{2(1-w^2)(1-R)}h-RK
+ \ \ge\ R(1-w^2)\left(\frac{2(e^{d+h/2}-1)}{h}-\frac12\right)>0 .
+\end{equation}
+Also $wS=w(1+w)(n-B)+h>h$. For $Q=A+\max(0,E)$, completing
+the square bounds the last term of \eqref{eq:splitidentity} below by
+$-RQ^2/(4(1+R))$. Indeed $T>h/(1-R)>0$, so
+$A T+E h/(1-R)\le Q T$.
+
+If $w\ge1/2$, then $E\le0$ and $0<Q\le(9/4)(1+\xi)$, using $0<y<1$.
+We have $L\ge w(1+\xi)^2$ and
+\[
+ \frac{81R}{64(1+R)}
+ \le\frac{81}{64(2+d+d^2/2)}<w .
+\]
+Indeed $1/R\ge e^d\ge1+d+d^2/2$ and $w(2+d+d^2/2)$ is increasing in $w$ on this interval, with
+initial value $21/16$. Hence \eqref{eq:splitidentity} is positive.
+
+If $w\le1/2$, then $d\ge1/2$. The bound $e^t\ge1+t+t^2/2$ for
+$t\ge0$ gives
+\[
+ \frac{2(e^{d+h/2}-1)}h\ge 1+d+\frac h4+\frac{2d+d^2}{h}
+ \ge 2+d ,
+\]
+using $h/4+1/h\ge1$. Thus \eqref{eq:reserve} is at least $5Rd/2$,
+since $(1+w)(3/2+d)\ge5/2$. Also $0<Q\le3+2\xi$ because $y<1$,
+$E\le1-2w$ and $wd\le w$. A lower bound for \eqref{eq:splitidentity} is
+\[
+  w+\frac52 Rd-\frac{9R}{4(1+R)}
+  +\left(1+2w-\frac{3R}{1+R}\right)\xi
+  +\left(2-\frac{R}{1+R}\right)\xi^2 .
+\]
+The linear coefficient is nonnegative because $3R/(1+R)\le3/(3-w)$.
+The constant term is affine in $w$ for fixed $R$. At $w=0$ it is
+strictly positive, and at $w=1/2$ its product with $4(1+R)$ is
+$2-2R+5R^2>0$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+The set $n-B>(1-w)/w$ is an interval, possibly empty, since
+$B$ and $1/w=\coth x$ are strictly convex. Off that interval $G<0$.
+On the interval $G$ is strictly concave by Lemma~\ref{lem:splitconvex}.
+It is also negative near both ends of the full range, by $1/w\to\infty$
+on the left and $B\to n$ on the right. Hence $\{G>0\}$ is either
+empty or one open interval. In the first case $G$ can vanish at
+most once, and $P$ is strictly decreasing.
+In the second case $P$ first decreases, then increases, then decreases,
+and the only possible optimal proper split occurs at the right-hand zero
+of $G$, where $G'<0$. Corollary~\ref{cor:phase} gives existence for the
+stated $u$. This proves uniqueness, and the analytic implicit function
+theorem gives the claimed regularity.
+
+At fixed $x$, $B,U$ and $R$ increase strictly with $u$.
+For $U$ use its expression $h/w$, and for $R$ use
+$u\,\partial_u\log R=U$. Thus $\partial_u G<0$, so the right-hand
+zero $x(u)$ decreases strictly, and $s=u e^{-x(u)}$ increases strictly.
+To track $D$, regard $G$ instead as a function of $D,w$. It still
+decreases strictly with $D$ for fixed $w$. For fixed $D$ put
+$v=D/(1-D)$. Then
+\[
+ r=-\log R=-n\log(1-w)-b\log(1+wv),\qquad
+ U=\frac{bw v(1+v)}{1+wv}.
+\]
+Here $r(0)=0$, $r'(0)=n-B>0$ and $r$ is strictly convex in $w$.
+Consequently $(e^r-1)/w$ increases, while $U/w$ decreases.
+It follows that $G=n+1-1/w-B-U/(e^r-1)$ increases strictly with $w$.
+Along $G=0$, $D$ therefore decreases as $w$ decreases.
+
+Finally, at the tie take $z_*=e^{x(\tau)}$ and use the ratio
+$R(u,z_*)$ of Corollary~\ref{cor:phase}, with the notation of that
+corollary. It has strictly negative derivative in $u$ at the tie, by
+convexity in $u/(1-u)$ and a strictly smaller value at the right
+endpoint. Varying $z_*$ along the optimal branch gives the same first
+derivative there, since the partial derivative in $z$ vanishes by
+\eqref{eq:spliteq}. Above the tie the optimal ratio to the clique is
+constant at one. This proves the assertion about one-sided derivatives.
+\end{proof}
+
+\paragraph{The four-vertex case.}
+As a check on normalisation, take $(a,b)=(2,1)$ and put $x=s/u$.
+Then $D=u(1+x^2)/(2x)$. The difference between the split and clique
+values factors as
+\[
+ 8x^2(P-u f(u))=u^3(x-1)^2 H_u(x),
+ \qquad
+ \begin{aligned}
+ H_u(x)={}&u(3x^4+6x^3+2x^2-2x-1)\\
+          &{}-2x^3-4x^2+2x .
+ \end{aligned}
+\]
+At a tie with a proper split we have $0<x<1$ and $H_u=H_u'=0$.
+Eliminating $x$ gives
+\[
+ \operatorname{Res}_x(H_u,H_u')
+  =768u(6u^5-384u^4+338u^3-89u^2-4u+2).
+\]
+This recovers the polynomial of Deng and Hou \cite[eq.~(2)]{DH}.
+The computation is independent of the general proof.
+
+\section{The transition for large stars}\label{sec:asymptotic}
+The transition admits a uniform asymptotic law even if the numbers
+of the two colours grow at very different rates.
+
+\begin{cor}\label{cor:scale}
+Let $n=a-1$ tend to infinity, with $b\ge1$ allowed to vary arbitrarily.
+Put $c=n/(n+b)$, $\epsilon=((1-c)/n)^{1/3}$, and write $s_*,D_*$
+for the optimal proper split at the tie $u=\tau$. Uniformly in $b$,
+\[
+ \frac{1-\tau/c}{\epsilon^2}\longrightarrow \frac{3}{\sqrt[3]4},
+ \qquad
+ \frac{1-D_*/c}{\epsilon^2}\longrightarrow \frac{1}{\sqrt[3]4},
+ \qquad
+ \frac{1-s_*/c}{\epsilon}\longrightarrow\sqrt[3]4 .
+\]
+\end{cor}
+
+\begin{proof}
+Use $B,U,R,G,w$ from Section~\ref{sec:uniqueness}. In this section take
+$u=c(1-k\epsilon^2)$ and $w=t\epsilon$, and set
+\[
+ D=\frac{u}{\sqrt{1-w^2}},\qquad s=D(1-w),\qquad
+ j=\frac{1-D/c}{\epsilon^2}=k-\frac{t^2}2+O(\epsilon^2).
+\]
+The following estimates are uniform for $(k,t)$ in any fixed compact
+subset of $t>0$, $k>t^2/2$. Since $b\ge1$,
+\[
+ \epsilon\le n^{-1/3},\qquad
+ \frac{\epsilon^2}{1-c}=\frac1{n\epsilon}=O(n^{-1/3}).
+\]
+In particular $B/n\to1$, and
+$\epsilon(n-B)=j/(1+cj/(n\epsilon))=j+o(1)$.
+In the integral formula for $-\log R$ in the proof of
+Lemma~\ref{lem:splitconvex}, just $B<n$ suffices to give
+\[
+ -\log R\ge \frac{wU}{2},\qquad
+ wU=\frac{B w^2}{1-D+Dw}
+ \ \ge\ \frac{C_0}{\epsilon+1/(n\epsilon)}
+\]
+for a fixed $C_0>0$ on that compact set. The last estimate follows
+using $B\ge n/2$, $w$ comparable to $\epsilon$ and
+$1-D+Dw=O(1-c+\epsilon)$. Thus $R$ is at most
+$\exp(-C_1 n^{1/3})$ for some $C_1>0$. As $0<U<B<n$, we obtain
+\begin{equation}\label{eq:limitG}
+ \epsilon G=k-\frac{t^2}2-\frac1t+o(1).
+\end{equation}
+For bounded $\lambda\ge0$, the exact logarithmic derivative
+\[
+ \frac{\dd}{\dd\lambda}\log\rho\big(c(1-\lambda\epsilon^2)\big)
+ =-\frac{\epsilon\lambda}
+ {(1-\lambda\epsilon^2)(1+c\lambda/(n\epsilon))}
+\]
+gives, on integration,
+$\log(\rho(c(1-\lambda\epsilon^2))/\rho(c))
+=-\epsilon\lambda^2/2+o(\epsilon)$.
+Since $sD/u^2=1/(1+w)$, the ratio to the clique value is
+\[
+ \frac{P}{u f(u)}
+ =\frac{\rho(D)}{\rho(u)}\frac{1+wR}{1+w},
+ \qquad
+ \frac1\epsilon\log\frac{P}{u f(u)}
+ =\frac{k^2-j^2}{2}-t+o(1).
+\]
+
+For any fixed $k>3/2$ there is a unique $t_k>1$ satisfying
+$k=t_k^2/2+1/t_k$. The limit in \eqref{eq:limitG} is positive just
+below $t_k$ and negative just above it. Both sides are in the allowed
+domain if sufficiently close to $t_k$. The sign pattern proved in
+Theorem~\ref{thm:unique} therefore places the unique proper local
+maximum at a scaled parameter tending to $t_k$. This argument also
+works for any sequence $k\to k_0>3/2$ with $t_k$ replaced by $t_{k_0}$.
+Here and below the local maximum is taken in $u<D<c$.
+At this local maximum the limiting scaled logarithm for fixed $k$ is
+\[
+ \frac{k^2-t_k^{-2}}2-t_k
+ =\frac{t_k^4}8-\frac{t_k}2 .
+\]
+It is negative for $3/2<k<3/\sqrt[3]4$ and positive for $k>3/\sqrt[3]4$.
+Every optimal proper split is an interior local maximum. Hence the clique
+wins for the former fixed $k$ and the proper split wins for the latter
+once $n$ is large. Corollary~\ref{cor:phase} squeezes
+$(1-\tau/c)/\epsilon^2$ to $3/\sqrt[3]4$. Applying the same sign argument
+at the tie now gives $t\to\sqrt[3]4$ and $j\to1/\sqrt[3]4$.
+The last limit follows from $s=D(1-w)$. All these comparisons hold
+for arbitrary sequences $b=b(n)\ge1$, which proves uniformity.
+\end{proof}
+
+\subsection*{A uniform first correction}
+
+The leading law admits a correction in two small parameters. In the
+notation of Corollary~\ref{cor:scale}, write
+\[
+ \eta=\frac{c}{n\epsilon},\qquad
+ \delta=\epsilon+\eta,\qquad r=\sqrt[3]{4}.
+\]
+At the transition put
+\[
+ k=\frac{1-\tau/c}{\epsilon^2},\qquad
+ j=\frac{1-D_*/c}{\epsilon^2},\qquad
+ t=\frac{1-s_*/D_*}{\epsilon}.
+\]
+\begin{prop}\label{prop:correction}
+As $n=a-1$ grows, uniformly in $b\ge1$,
+\begin{align*}
+ k&=\frac3r-\epsilon+\frac{13\eta}{3r^2}+O(\delta^2),\\
+ j&=\frac1r-\epsilon-\frac{\eta}{9r^2}+O(\delta^2),\\
+ t&=r+\frac{10\eta}{9}+O(\delta^2).
+\end{align*}
+Consequently $(1-s_*/c)/\epsilon
+=r+\epsilon/r+10\eta/9+O(\delta^2)$.
+\end{prop}
+
+\begin{proof}
+By Corollary~\ref{cor:scale}, $(k,t)\to(3/r,r)$. Put $J=k-t^2/2$.
+Then $j=J+O(\epsilon^2)$. The previous exponential bound on $R$ is
+uniform on a fixed closed neighbourhood of this limit point. Since
+$\delta\ge\epsilon\ge[n(n+1)]^{-1/3}$, the contributions involving
+$R$ below are $o(\delta^2)$.
+
+Stationarity and equality of the two values give
+\begin{align*}
+ 0=\epsilon G
+ &=J-\frac1t+\epsilon-J^2\eta+O(\delta^2),\\
+ 0=\frac1\epsilon\log\frac{P}{u f(u)}
+ &=\frac{k^2-J^2}{2}-t+\frac{J^3-k^3}3\eta
+   +\frac{t^2}2\epsilon+O(\delta^2).
+\end{align*}
+For the first line use $\epsilon(n-B)=j/(1+j\eta)$. For the second
+line integrate the uniform expansion
+\[
+ \frac1\epsilon\frac{\dd}{\dd\lambda}
+   \log\rho\big(c(1-\lambda\epsilon^2)\big)
+ =-\frac{\lambda}{(1-\lambda\epsilon^2)(1+\lambda\eta)}
+ =-\lambda+\lambda^2\eta+O(\delta^2)
+\]
+from $k$ to $j$, then expand $-\log(1+t\epsilon)/\epsilon$.
+
+The Jacobian matrix of the leading terms with respect to $(k,t)$ at
+$(3/r,r)$ is
+\[
+ \begin{pmatrix}
+ 1 & -3/r^2\\ r^2/2 & 0
+ \end{pmatrix},
+\]
+with determinant $3/2$. The local inverse is Lipschitz on a smaller
+neighbourhood, so $\Delta k=k-3/r$ and $\Delta t=t-r$ are $O(\delta)$.
+Expanding again gives
+\begin{align*}
+ \Delta k-\frac{3\Delta t}{r^2}+\epsilon-\frac{\eta}{r^2}&=O(\delta^2),\\
+ \frac{r^2}2\Delta k-\frac{13}6\eta+\frac{r^2}2\epsilon&=O(\delta^2).
+\end{align*}
+Solving yields the stated expansions for $k,t$, and the others follow
+from $j=J+O(\epsilon^2)$ and $s_*=D_*(1-t\epsilon)$.
+\end{proof}
+
+\section*{Scope and verification}
+This anonymous draft was prepared with AI assistance in the mathematical
+analysis, writing and checks. It awaits peer review. The candidate families
+and the four-vertex profile have the prior sources identified in Section~1.
+We make no claim of priority over independent work.
+
+The proofs do not require computer calculations. The accompanying exact
+checks cover algebraic identities, selected constants, and the expansion
+at the transition. Separate Lean proofs verify the curvature estimates
+for the factored case and the sign of the expression in
+\eqref{eq:splitidentity} under its stated hypotheses. The graphon reduction,
+the assembly of the arguments, and the uniform error estimates are
+proved here in ordinary mathematical prose.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BGHKS}
+A. Basit, B. Granet, D. Horsley, A. K\"undgen and K. Staden,
+\emph{The semi-inducibility problem}, 2025.
+\href{https://arxiv.org/abs/2501.09842}{arXiv:2501.09842}.
+
+\bibitem{BLMPV}
+J. Balogh, B. Lidick\'y, D. Mubayi, F. Pfender and J. Volec,
+\emph{Semi-Inducibility of some small graphs}, 2026.
+\href{https://arxiv.org/abs/2601.03433}{arXiv:2601.03433}.
+
+\bibitem{DH}
+J. Deng and J. Hou,
+\emph{Fixed-density profiles for the semi-induced 4-vertex star}, 2026.
+\href{https://arxiv.org/abs/2606.23351}{arXiv:2606.23351}.
+
+\bibitem{RW}
+C. Reiher and S. Wagner,
+\emph{Maximum star densities}, 2017, revised 2018.
+\href{https://arxiv.org/abs/1708.01822}{arXiv:1708.01822}.
+\end{thebibliography}
+\end{document}
